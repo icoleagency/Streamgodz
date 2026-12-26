@@ -48,7 +48,12 @@
   <main class="page-offset">
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero hero--cinematic">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/hero-master-control.webp" aria-hidden="true">
+        <source src="videos/hero-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-live" aria-hidden="true"><span class="hero-live-dot"></span>LIVE</div>
       <div class="container hero-inner">
         <div>
           <div class="hero-meta">CH.001 / MASTER CONTROL · 45K LIVE FEEDS</div>
@@ -84,21 +89,6 @@
           </div>
         </div>
 
-        <!-- BROADCAST MATRIX -->
-        <div class="matrix-shell">
-          <div class="matrix-header">
-            <div>BROADCAST MATRIX · MASTER FEED</div>
-            <div class="right">LIVE</div>
-          </div>
-          <figure class="banner-figure banner-figure--hero">
-            <img src="images/hero-master-control.webp" alt="StreamGodz master control room with a wall of live channels" width="1920" height="832" fetchpriority="high">
-          </figure>
-          <div class="matrix-footer">
-            <div class="mf-item"><span>FEEDS</span><span class="v">45K+</span></div>
-            <div class="mf-item"><span>BITRATE</span><span class="v s">8.2 MBPS</span></div>
-            <div class="mf-item"><span>LATENCY</span><span class="v s">42MS</span></div>
-          </div>
-        </div>
       </div>
     </section>
 
