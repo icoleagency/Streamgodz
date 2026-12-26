@@ -289,8 +289,21 @@ function initMarquee() {
   eventRow.innerHTML = eventHTML + eventHTML;
 }
 
+/* HERO VIDEO: respect reduced motion / data saver */
+function initHeroVideo() {
+  const video = document.querySelector('.hero-video');
+  if (!video) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reduceMotion || saveData) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
+  initHeroVideo();
   initClock();
   updateCartCount();
   renderCartDrawer();
