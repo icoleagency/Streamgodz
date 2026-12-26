@@ -546,11 +546,17 @@ section { padding: clamp(60px, 8vw, 100px) 0; position: relative; }
     padding: 32px;
     gap: 24px;
     border-bottom: 1px solid var(--border);
-    transform: translateY(-120%);
-    transition: transform 0.3s;
+    transform: translateY(calc(-100% - var(--top-bar-height) - var(--nav-height)));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s, visibility 0.3s;
     font-size: 14px;
   }
-  .nav-links.open { transform: translateY(0); }
+  .nav-links.open {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .container { padding: 0 16px; }
   section { padding: 60px 0; }

@@ -399,7 +399,7 @@
 .compare-wrap {
   border: 1px solid var(--border);
   background: var(--panel);
-  overflow: hidden;
+  overflow-x: auto;
   max-width: 980px;
   margin: 0 auto;
 }
@@ -885,7 +885,7 @@
 .banner-figure {
   margin: 0;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--panel);
   overflow: hidden;
 }
 .banner-figure img {
@@ -902,4 +902,24 @@
 }
 .marquee-section .banner-figure--section {
   margin-bottom: 48px;
+}
+
+
+/* Mobile polish: comparison table, matrix readout, banner space */
+.banner-figure--section img {
+  aspect-ratio: 1920 / 832;
+  object-fit: cover;
+}
+@media (max-width: 480px) {
+  .compare-table { table-layout: fixed; }
+  .compare-table th, .compare-table td {
+    padding: 10px 8px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    overflow-wrap: break-word;
+  }
+  .compare-table th { letter-spacing: 0.08em; }
+  .compare-table td:first-child { font-size: 10px; letter-spacing: 0.04em; }
+  .matrix-footer { gap: 8px; font-size: 9px; }
+  .mf-item { flex-direction: column; gap: 2px; }
 }
