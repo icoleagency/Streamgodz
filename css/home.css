@@ -880,3 +880,26 @@
   .matrix { grid-template-columns: repeat(3, 1fr); }
   .feed-name { font-size: 9px; }
 }
+
+/* ============ BANNERS (matched to existing navy/orange scheme) ============ */
+.banner-figure {
+  margin: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+}
+.banner-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.banner-figure--hero img {
+  aspect-ratio: 1920 / 832;
+  object-fit: cover;
+}
+.banner-figure--section {
+  margin: 0 0 40px;
+}
+.marquee-section .banner-figure--section {
+  margin-bottom: 48px;
+}
