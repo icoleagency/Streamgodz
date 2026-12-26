@@ -301,9 +301,42 @@ function initHeroVideo() {
   }
 }
 
+/* SECTION BANNER VIDEOS: lazy-load + play only while on screen */
+function initBannerVideos() {
+  const videos = document.querySelectorAll('.banner-video');
+  if (!videos.length) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reduceMotion || saveData) return; // poster image stays
+  const load = (video) => {
+    video.querySelectorAll('source[data-src]').forEach(src => {
+      src.src = src.dataset.src;
+      src.removeAttribute('data-src');
+    });
+    video.load();
+  };
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(v => { load(v); v.play().catch(() => {}); });
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        if (video.querySelector('source[data-src]')) load(video);
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px', threshold: 0.15 });
+  videos.forEach(v => io.observe(v));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initHeroVideo();
+  initBannerVideos();
   initClock();
   updateCartCount();
   renderCartDrawer();
